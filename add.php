@@ -17,16 +17,30 @@ switch ($formType) {
 
     /* ================= DRIVERS ================= */
     case "drivers":
-        $fname    = $_POST['fname'] ?? '';
+        $fname = $_POST['fname'] ?? '';
         $lname = $_POST['lname'] ?? '';
         $tzo = $_POST['tzo'] ?? '';
-        $license = $_POST['license'] ?? '';
+        $license = $_POST[''] ?? '';
 
         $stmt = $conn->prepare(
             "INSERT INTO drivers (fname, lname, tzo, license) VALUES (?, ?, ?, ?)"
         );
         $stmt->bind_param("ssis", $fname, $lname, $tzo, $license);
         break;
+    
+    /* ================= client ================= */
+    case "client":
+        $name = $_POST['name'] ?? '';
+        $email = $_POST['email'] ?? '';
+        $tel = $_POST['tel'] ?? '';
+       
+
+        $stmt = $conn->prepare(
+            "INSERT INTO client (name, email, tel) VALUES (?, ?, ?)"
+        );
+        $stmt->bind_param("ssi", $name, $email, $tel);
+        break;
+    
 
     /* ================= CUSTOMERS ================= */
     case "customers":

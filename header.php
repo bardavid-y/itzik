@@ -62,7 +62,7 @@
         .card {
             background: white;
             border-radius: 10px;
-            padding: 25px;
+            padding: 15px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.07);
             margin-bottom: 20px;
         }
@@ -72,8 +72,13 @@
 
 <header> <nav>
      <?php if (isset($_SESSION['user_name'])): ?>
-        <a href="f_drivers.php">הוספת נהג</a>
         <a href="logout.php">Logout</a>
+        <a href="f_job.php"> רישום עבודות</a>
+         
+       
+        ------
+        <a href="f_drivers.php">הוספת נהג</a>
+        <a href=" f_client.php"> רישום עבודות</a>
         <?php endif; 
         ?>
           
