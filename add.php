@@ -94,6 +94,9 @@ header("Location: " . $redirect_url);
             "INSERT INTO jobcard (date, address, target, tiket, weight, Volume, customer, goods, addons, price, maincoustomer, driver) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
         );
         $stmt->bind_param("sssiiisssiss", $date, $address, $target, $tiket, $weight, $Volume, $customer, $goods, $addons, $price, $maincoustomer, $driver);
+
+        $redirect_url = "f_job.php";
+        header("Location: " . $redirect_url);
         break;
    
     /* ================= USERS ================= */

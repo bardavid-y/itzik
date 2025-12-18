@@ -102,7 +102,7 @@
         ------
         <a href="f_drivers.php">הוספת נהג</a>
         <a href=" f_client.php"> רישום לקוח</a>
-        <a href=" s_job.php">  תצוגגת עבודות</a>
+        <a href=" s_job.php">  תצוגת עבודות</a>
         <?php endif; 
         ?>
           
