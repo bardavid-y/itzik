@@ -15,6 +15,7 @@ include "header.php";
             <TH>תאריך</TH>
             <TH>מוצא</TH>
             <TH>יעד</TH>
+            <TH>כ.מספר</TH>
             <TH>משקל</TH>
             <TH>נפח</TH>
             <TH>לקוח מקבל</TH>
@@ -22,20 +23,67 @@ include "header.php";
             <TH>תוספי משימה</TH>
             <TH>מחיר</TH>
             <TH>המזמין</TH>
+            <TH>נהג</TH>
 
         </tr>
         <tr>
-            <td><input type="date" name="date"  required size="6"></td>
+            <td><input type="date" name="date"  required size="4"></td>
             <td><input type="text" name="address" required size="15"></td>
             <td><input type="text" name="target" size="15"></td>
+             <td><input type="text" name="tiket" size="10"></td>
             <td><input type="text" name="weight" size="4"></td>
             <td> <input type="text" name="Volume" size="4"></td>
             <td><input type="text" name="customer" ></td>
             <td><input type="text" name="goods" ></td>
             <td> <input type="text" name="addons" size="9"></td>
-            <td> <input type="text" name="price" size="6"></td>
-            <td><input type="text" name="maincoustomer" size="8"></td>
+            <td> <input type="text" name="price" size="4"></td>
+            <td><select name="maincoustomer" id="maincoustomer">
 
+            <?php
+            // select maincoustomer שם מזמין ראשי
+if ($conn->connect_error) {
+  die("Connection failed: " . $conn->connect_error);
+}
+
+
+$sql = "SELECT * FROM client";
+$result = $conn->query($sql);{
+
+
+
+if ($result->num_rows > 0) {
+     while($row = $result->fetch_assoc())
+    echo "<option value=". $row["name"].">" . $row["name"]. "</option>" ;
+      }}      
+            ?>
+
+    </td>
+
+            <td><select name="driver" id="driver">
+
+            
+
+            <?php
+            // Check connection
+if ($conn->connect_error) {
+  die("Connection failed: " . $conn->connect_error);
+}
+
+
+$sql = "SELECT * FROM drivers";
+$result = $conn->query($sql);{
+
+
+
+if ($result->num_rows > 0) {
+     while($row = $result->fetch_assoc())
+    echo "<option value=". $row["fname"].">" . $row["fname"]. "</option>" ;
+      }}      
+            ?>
+              
+
+
+            </td>
 
         </tr>
 
@@ -46,30 +94,7 @@ include "header.php";
   
     
 
-    <label></label>
-    
-
-    <label></label>
-    
-
-    <label></label>
-    
-
-    <label></label>
-   
-
-    <label></label>
-    
-
-    <label></label>
-    
-
-    <label></label>
-   
-
-    <label></label>
      
-    
 
 
     <button type="submit">הוסף עבודה</button>
